@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shorebase</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/fill/style.css"/>
+</head>
+<body style="margin-bottom: 0;">
+  <header>
+    <strong>Shorebase</strong>
+    <nav>
+      <a href="index.html" class="">Home</a>
+      <a href="browse.html" class="">Browse</a>
+      <a href="docs.html" class="active">Docs</a>
+    </nav>
+  </header>
+  <main style="padding-bottom: 0;">
+    <h1>Learn about Shorebase.</h1>
+    <article>
+      <aside>
+        <strong>Docs</strong>
+        <ul>
+          <li><a href="#">Welcome</a></li>
+          <li><a href="#sect-js">Browser/Electron JS</a><ul>
+            <li><a href="#sect-js-loading">Load the DB</a></li>
+            <li><a href="#sect-js-dbaccess">Access the DB</a></li>
+          </ul></li>
+          <li><a href="#sect-pysb">Python 3.7+</a></li>
+          <li><a href="#sect-json">Other languages</a></li>
+          <li><a href="#sect-open">Feedback and opensource</a></li>
+          <li><a href="#sect-objload">Object loading and mobile</a></li>
+        </ul>
+      </aside>
+
+      <div id="content">
+        <h2 style="margin-top: 0;">Welcome to Shorebase!</h2>
+        <p>Shorebase is an indie API for getting beach info. To see what beaches I've added, check the <a href="browse.html">map</a>. Shorebase doesn't require any logins or private keys. I have made this because I have... way too much free time, and I was bored. It's cool (or at least I hope so).</p>
+        <img src="hero.jpg" alt="Hero image" width="300">
+        <p>Pls note that most of the DB is AI-generated, so if you find out something is wrong, report it in the <a href="https://github.com/darkerguy/shorebase/issues">GitHub Issues</a>. Also, it's <a href="https://github.com/darkerguy/shorebase">open source on GitHub</a>, so you can check out the code if you want. More on feedback and open source <a href="#sect-open">later</a></p>
+        <p>To start using Shorebase, pick whether you use browser/Electron JS or another language.</p>
+        <ul>
+          <li><a href="#sect-js">Browser/Electron JS</a></li>
+          <li><a href="#sect-pysb">Python</a></li>
+          <li><a href="#">Something else</a></li>
+        </ul>
+
+        <h2 id="sect-js">Browser/Electron JS</h2>
+        <p>If you use web, then you have the Shorebase API. Get it from CDN: <code>&lt;script src="https://darkerguy.github.io/shorebase/api.js"&gt;</code>.</p>
+        <p>This will load the Shorebase API into your browser as a global <code>Shorebase</code> module. You need to do this on every page, however, the file is tiny. Here is how to use it:</p>
+        <h3 id="sect-js-loading">Loading the DB</h3>
+        <p>This might sound a bit complex, but it's simple. You need to load the dataset before you can use it. You have two options.</p>
+        <ul>
+        <li><code>Shorebase.load()</code> fetches the DB from the server. This is the most common way of loading Shorebase.</li>
+        <li><code>Shorebase.loadFromObj(obj)</code> loads it from an object</li>
+        </ul>
+        <p>If you ask "Why would the second one be useful?", then it exists because of mobile. If you're making a mobile app and want to save data, you can download the DB once and then load it from this. More on that later.</p>
+        <h3 id="sect-js-dbaccess">Working with the DB</h3>
+        <p>After you load it using on eof the two ways above, it becomes available in <code>Shorebase.db</code>. It's a giant array of objects, where each object is a beach. You can get a beach entry by its name with <code>Shorebase.get(name)</code>, which returns the beach object if it finds one. If it doesn't, then it will give back <code>undefined</code>. You can also use these other helper functions:</p>
+        <ul>
+          <li><code>Shorebase.search({ filters })</code> filters beaches. Based on the arguments, it filters, and you can use either a single value for exact match or an array for "it must be any of these". Pass a value beginning with a <code>!</code> to make it excluded. For example, <code>Shorebase.search({ country: "Croatoa", hasBarsOrRestaurants: true })</code> will filter for Croatian beaches with food, or <code>Shorebase.search({ surfRecommend: ["beginner", "intermediate"], windExpose: "!shelter" })</code> looks for all beaches for beginner/intermediate surfers that aren' too sheltered from the wind.</li>
+          <li><code>Shorebase.random()</code> gets a random beach. Simple as that.</li>
+          <li><code>Shorebase.exists(name)</code> checks whether a beach with a certain name exists.</li>
+          <li><code>Shorebase.countries()</code> lists all countries that the beaches are on.</li>
+          <li><code>Shorebase.emojis()</code> is simillar to <code>.countries()</code>, except it lists all used emoji icons.</li>
+        </ul>
+        <p>Also, because it's a giant array, stuff like <code>.find()</code> or <code>.filter()</code> works just fine.</p>
+
+        <h2 id="sect-pysb">Python (3.7+)</h2>
+        <p>You can use the Python version by first <a href="pysb.py" download="pysb.py">downloading it</a> and putting it next to the files you want to use it from. Then, you can import it with <code>from pysb import Shorebase</code> and you'll get a Shorebase object with an API extremely simillar to the JS API. The only difference is the search function, which uses different syntax i Python - you use <code>Shorebase.search(country="Greece")</code> instead of <code>Shorebase.search({ country: "Greece" })</code> in Python, but it works the same.</p>
+
+        <h2 id="sect-json">Other languages</h2>
+        <p>Sry but I haven't made bindings, but if you want, you can make them. If you do so, pls tell me in GitHub Issues.</p>
+        <p>The DB is a giant JSON array, where each thingy is a beach object with the following schema: <a href="schema.json">(Show schema)</a>. You can use your language's fetching tools to get the Shorebase JSON at <code>https://darkerguy.github.io/shorebase/beaches.json</code>.</p>
+        
+        <h2 id="sect-open">Feedback and open source</h2>
+        <p>Shorebase is open source on <a href="https://github.com/darkerguy/shorebase">GitHub</a>, where you can see its code. You can use <a href="https://github.com/darkerguy/shorebase/issues">issues</a> to suggest a feature, report a bug, tell me about a missing/wrong beach, or just ask a question. I don't promise I will see everything, but I wll try to look at the issues.</p>
+        
+        <h2 id="sect-objload">Object loading and mobile</h2>
+        <p>There is a cool trick you can use to not waste mobile users' data. That is, you can <code>Shorebase.load()</code> the DB on the first run, then save it local storage or something (you get the whole dataset with <code>Shorebase.db</code> - yes, no brackets, as it's not a function), and now you can use the version from local storage using <code>Shorebase.loadFromObj(object)</code>. This dataset is around 250 KB, which is okay for speed, but not exactly the best for data. It could've been worse, but it's a good idea to use loadFromObj, especially in mobile-first apps.</p>
+        <strong>Note that the <a href="browse.html">Browse page</a> doesn't use object loading and always loads the online database.</strong><br><br>
+      </div>
+    </article>
+  </main>
+</body>
+</html>

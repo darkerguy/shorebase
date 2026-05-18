@@ -1,0 +1,38 @@
+{
+  "name": "String",
+  "lat": "Number",
+  "lng": "Number",
+  "country": "String",
+
+  "type": "sand | pebble | rock",
+  "shade": "none | some | plenty",
+
+  "hasBarsOrRestaurants": "Boolean",
+  "toilets": "none | free | paid",
+  "showers": "Boolean",
+  "sunbeds": "Boolean",
+  "umbrellas": "Boolean",
+  "lifeguards": "Boolean",
+
+  "familyFriendly": "Boolean",
+  "dogFriendly": "Boolean",
+  "nudistFriendly": "Boolean",
+
+  "parking": "at-spot | nearby | medium-distance | further-away | boat-only",
+  "access": "easy | mid | hard",
+
+  "orientation": "west | south | north | east",
+  "windExpose": "shelter | normal | windy",
+  "crowds": "quiet | okay | crowded",
+
+  "riptides": "almost-never | rare | occasional | often",
+  "jellyfish": "almost-never | rare | occasional | often",
+  "surfRecommend": "none | beginner | intermediate | advanced | pro",
+  "waterClarity": "clear | okay | murky",
+  "waterCleanliness": "excellent | clean | meh | bad | dirty",
+
+  "seaweed": "almost-never | rare | occasional | often",
+  "snorkeling": "bad | okay | good | excellent",
+
+  "icon": "Emoji"
+}

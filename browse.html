@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shorebase</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/fill/style.css"/>
+  <script src="api.js"></script>
+</head>
+<body>
+  <header>
+    <strong>Shorebase</strong>
+    <nav>
+      <a href="index.html" class="">Home</a>
+      <a href="browse.html" class="active">Browse</a>
+      <a href="docs.html" class="">Docs</a>
+    </nav>
+  </header>
+  <main>
+    <h1>See it in action.</h1>
+    <p>Search for a beach or browse the map to see beaches. Want these beaches in your app? Explore my <a href="docs.html">docs</a> to learn how.</p>
+    <input type="text" class="search fullwidth" name="search" id="search" placeholder="Explore 400+ beaches on Shorebase....">
+    <br><br>
+    <div class="maplayout">
+      <div class="map" id="map"></div>
+      <table id="details">
+        <caption id="details-caption">Details</caption>
+        <tr>
+          <th>Detail</th>
+          <th>Value</th>
+        </tr>
+      </table>
+    </div>
+  </main>
+
+  <script type="module">
+    const map = L.map("map").setView([44,15], 7)
+    L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", { attribution: "(C) Carto" }).addTo(map)
+
+    const url = new URL(window.location);
+    const params = url.searchParams;
+    if (params.has("search")) {
+      document.getElementById("search").value = params.get("search")
+    }
+
+    const beaches = await Shorebase.load()
+    const markerLayer = L.layerGroup().addTo(map)
+
+    function showDetails(beachname) {
+      beachname = decodeURIComponent(beachname)
+      const beach = Shorebase.get(beachname);
+      const table = document.getElementById("details");
+      document.getElementById("details-caption").textContent = "Details for " + beachname
+      while (table.rows.length > 1) {
+        table.deleteRow(1);
+      }
+      Object.entries(beach).forEach(([key, value]) => {
+        const row = table.insertRow();
+        row.insertCell().textContent = key;
+        row.insertCell().textContent = value;
+      });
+    }
+
+    window.showDetails = showDetails;
+
+    function updateMap() {
+      markerLayer.clearLayers()
+      beaches.forEach(beach => {
+        if (beach.name.toLowerCase().includes(document.getElementById("search").value.toLowerCase())) {
+          const icon = L.divIcon({
+            html: `<div style="font-size: 32px;">${beach.icon}</div>`,
+            className: "emoji-icon",
+            iconSize: [32, 32],
+            iconAnchor: [16, 32]
+          });
+        
+          L.marker([beach.lat, beach.lng], { icon })
+            .addTo(markerLayer)
+            .bindPopup(`<h3>${beach.name}</h3><button class="primary" onclick="showDetails('${encodeURIComponent(beach.name)}')">Details</button>`);
+        }
+      });
+    }
+
+    updateMap();
+    document.getElementById("search").addEventListener("input", updateMap);
+  </script>
+</body>
+</html>

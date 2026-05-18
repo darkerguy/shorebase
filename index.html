@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shorebase</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/fill/style.css"/>
+</head>
+<body>
+  <header>
+    <strong>Shorebase</strong>
+    <nav>
+      <a href="index.html" class="active">Home</a>
+      <a href="browse.html" class="">Browse</a>
+      <a href="docs.html" class="">Docs</a>
+    </nav>
+  </header>
+  <main>
+    <div class="hero">
+      <h1>One API. Hundreds of beaches.</h1>
+      <p>Shorebase is a dataset with beaches and some info about them. Some stuff is AI, but that's because I'm lazy. I tried to make it correct. Anyways, it doesn't require private API keys or user accounts, you just drop it in and go.</p>
+      <input type="text" name="search" id="search" placeholder="Search beaches..." enterkeyhint="search" onkeydown="if (event.key === 'Enter') location.href = 'browse.html?search=' + encodeURIComponent(this.value);">
+      <button class="attrib" title="Made by Aussiepics on Pixabay, click to open." aria-label="Made by Aussiepics on Pixabay, click to open." onclick="location.href = 'https://pixabay.com/photos/beach-waves-sea-ocean-rocky-4591457/'">i</button>
+    </div>
+    <br><br>
+    <div class="features">
+      <div class="feature">
+        <h3><i class="ph ph-island"></i><br>Many beaches</h3>
+        Even tho most were AI generated (because I'm lazy), this DB covers most of the world with 420+ beaches (yes that's not a lot but it could've been worse).
+      </div>
+      <div class="feature">
+        <h3><i class="ph ph-code"></i><br>No key, no limits</h3>
+        Yes, you heard that right. I don't rate limit you, and I don't require you to manage a secret key. Here's how you can <a href="docs.html">get started</a> with the API.
+      </div>
+      <div class="feature">
+        <h3><i class="ph ph-desktop"></i><br>Simple API</h3>
+        Shorebase's API is easy to use. It's just a giant JSON dataset. And I've made a simple JS file that wraps the JSON API in something usable! I haven't wrapped it for other languages tho.
+      </div>
+      <div class="feature">
+        <h3><i class="ph ph-github-logo"></i><br>Open</h3>
+        Shorebase is opensource on GitHub in the <a href="https://github.com/darkerguy/shorebase">darkerguy/shorebase</a> repo.
+      </div>
+    </div>
+    <br><br>
+    <div class="centered">
+      <h2>Want to try the API?</h2>
+      <button onclick="location.href = 'browse.html'">Browse beaches</button>     <button class="primary" onclick="location.href = 'docs.html'">Start using it</button>
+    </div>
+  </main>
+</body>
+</html>
