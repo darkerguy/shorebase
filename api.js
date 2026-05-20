@@ -1,7 +1,7 @@
 window.Shorebase = {
   db: [],
   load() {
-    return fetch("beaches.json").then(response => response.json()).then(resp => {
+    return fetch("https://darkerguy.github.io/shorebase/beaches.json").then(response => response.json()).then(resp => {
       this.db = resp;
       return resp;
     });
