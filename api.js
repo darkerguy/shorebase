@@ -10,6 +10,12 @@ window.Shorebase = {
     this.db = typeof obj === "string" ? JSON.parse(obj) : obj;
     return this.db;
   },
+  loadSync() {
+    const request = new XMLHttpRequest();
+    request.open("GET", "https://darkerguy.github.io/shorebase/beaches.json", false);
+    request.send(null);
+    return JSON.parse(request.responseText);
+  },
   get(name) {
     return this.db.find(beach => beach.name === name)
   },
