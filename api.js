@@ -14,7 +14,8 @@ window.Shorebase = {
     const request = new XMLHttpRequest();
     request.open("GET", "https://darkerguy.github.io/shorebase/beaches.json", false);
     request.send(null);
-    return JSON.parse(request.responseText);
+    this.db = JSON.parse(request.responseText);
+    return this.db;
   },
   get(name) {
     return this.db.find(beach => beach.name === name)
